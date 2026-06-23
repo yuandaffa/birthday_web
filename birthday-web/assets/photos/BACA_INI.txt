@@ -1,0 +1,4 @@
+Taruh foto-foto kamu di folder ini, lalu sebutkan nama filenya
+di config.js (bagian fotoBackground dan galeri).
+
+Contoh nama file: foto1.jpg, foto2.jpg, galeri1.jpg, dst.

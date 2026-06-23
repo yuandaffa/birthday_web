@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Sayangku 🎂</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ FLOATING PHOTO BACKGROUND (selalu ada) ============ -->
+  <div id="floating-bg"></div>
+  <div id="bg-overlay"></div>
+
+  <!-- ============ LAYAR KUNCI / PIN ============ -->
+  <section id="lock-screen">
+    <div class="lock-card">
+      <div class="cake">🎂</div>
+      <h1 class="lock-title">Eitss, ada kuncinya dulu</h1>
+      <p class="lock-sub">Masukkan 6 angka tanggal lahir kamu~</p>
+
+      <div class="pin-boxes" id="pinBoxes">
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-box" data-index="0">
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-box" data-index="1">
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-box" data-index="2">
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-box" data-index="3">
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-box" data-index="4">
+        <input type="password" inputmode="numeric" maxlength="1" class="pin-box" data-index="5">
+      </div>
+
+      <p id="pinError" class="pin-error">Salah tuh, coba ingat-ingat lagi 🤔</p>
+      <button id="pinSubmit" class="btn-primary">Buka 🔓</button>
+    </div>
+  </section>
+
+  <!-- ============ LAYAR ANIMASI BUNGA ASTER (muncul setelah PIN benar) ============ -->
+  <section id="flower-screen" class="hidden">
+    <div class="flower-stage">
+      <p class="flower-caption">Tumbuh, mekar, seperti perasaan ini setiap hari...</p>
+
+      <svg class="aster-svg" viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- tanah memanjang -->
+        <ellipse cx="300" cy="350" rx="270" ry="18" fill="#6b4a3a"/>
+        <ellipse cx="300" cy="344" rx="250" ry="13" fill="#80593f"/>
+
+        <!-- ===== TANAMAN 1 (kiri) ===== -->
+        <g class="plant plant-1">
+          <circle class="seed" cx="150" cy="340" r="5" fill="#caa14a"/>
+          <line class="stem" x1="150" y1="343" x2="150" y2="185" stroke="#3f7a4f" stroke-width="6" stroke-linecap="round"/>
+          <path class="leaf leaf-left" d="M150,255 C115,245 95,265 90,295 C125,293 145,275 150,255 Z" fill="#4d8f5b"/>
+          <path class="leaf leaf-right" d="M150,220 C185,208 208,225 214,255 C178,255 158,238 150,220 Z" fill="#5aa066"/>
+
+          <!-- posisi bunga ditentukan oleh g luar (atribut SVG), animasi mekar ada di g dalam (CSS saja) -->
+          <g transform="translate(150,185)">
+            <g class="aster-flower">
+              <g class="petal-group">
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(0)"/>
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(30)"/>
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(60)"/>
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(90)"/>
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(120)"/>
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(150)"/>
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(180)"/>
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(210)"/>
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(240)"/>
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(270)"/>
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(300)"/>
+                <ellipse class="petal" cx="0" cy="-42" rx="10" ry="27" fill="#C9A6E0" transform="rotate(330)"/>
+              </g>
+              <circle class="flower-center" cx="0" cy="0" r="18" fill="#D9A24B"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- ===== TANAMAN 2 (tengah, paling tinggi & besar) ===== -->
+        <g class="plant plant-2">
+          <circle class="seed" cx="300" cy="340" r="5" fill="#caa14a"/>
+          <line class="stem" x1="300" y1="343" x2="300" y2="150" stroke="#3f7a4f" stroke-width="7" stroke-linecap="round"/>
+          <path class="leaf leaf-left" d="M300,240 C260,228 235,250 228,285 C268,283 292,262 300,240 Z" fill="#4d8f5b"/>
+          <path class="leaf leaf-right" d="M300,195 C340,182 367,200 374,232 C334,232 312,213 300,195 Z" fill="#5aa066"/>
+
+          <g transform="translate(300,150)">
+            <g class="aster-flower">
+              <g class="petal-group">
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(0)"/>
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(30)"/>
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(60)"/>
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(90)"/>
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(120)"/>
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(150)"/>
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(180)"/>
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(210)"/>
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(240)"/>
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(270)"/>
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(300)"/>
+                <ellipse class="petal" cx="0" cy="-50" rx="12" ry="32" fill="#D8B6E8" transform="rotate(330)"/>
+              </g>
+              <circle class="flower-center" cx="0" cy="0" r="21" fill="#D9A24B"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- ===== TANAMAN 3 (kanan) ===== -->
+        <g class="plant plant-3">
+          <circle class="seed" cx="450" cy="340" r="5" fill="#caa14a"/>
+          <line class="stem" x1="450" y1="343" x2="450" y2="195" stroke="#3f7a4f" stroke-width="6" stroke-linecap="round"/>
+          <path class="leaf leaf-left" d="M450,262 C415,252 395,272 390,300 C425,298 445,280 450,262 Z" fill="#4d8f5b"/>
+          <path class="leaf leaf-right" d="M450,228 C485,216 508,233 514,263 C478,263 458,246 450,228 Z" fill="#5aa066"/>
+
+          <g transform="translate(450,195)">
+            <g class="aster-flower">
+              <g class="petal-group">
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(0)"/>
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(30)"/>
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(60)"/>
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(90)"/>
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(120)"/>
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(150)"/>
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(180)"/>
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(210)"/>
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(240)"/>
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(270)"/>
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(300)"/>
+                <ellipse class="petal" cx="0" cy="-40" rx="9" ry="25" fill="#C9A6E0" transform="rotate(330)"/>
+              </g>
+              <circle class="flower-center" cx="0" cy="0" r="17" fill="#D9A24B"/>
+            </g>
+          </g>
+        </g>
+
+      </svg>
+
+      <div class="flower-meaning" id="flowerMeaning">
+        <p class="meaning-title">🌸 Bunga Aster 🌸</p>
+        <p class="meaning-text">
+          Dalam bahasa bunga, aster melambangkan <strong>cinta sejati, kesabaran, dan kesetiaan</strong> —
+          ia juga sering jadi simbol kasih yang tetap mekar walau musim berganti.
+          Seperti aster yang tumbuh sederhana tapi tetap indah saat mekar penuh,
+          begitu juga rasa sayangku ke kamu: tumbuh pelan, tapi terus bertambah, dan tidak pernah layu.
+          Happy birthday, may this love continue to grow like this flower. 💜
+        </p>
+      </div>
+
+      <button id="toMainBtn" class="btn-primary flower-btn hidden">Lihat Kejutannya 💌</button>
+    </div>
+  </section>
+
+  <!-- ============ KONTEN UTAMA (muncul setelah animasi bunga) ============ -->
+  <main id="main-content" class="hidden">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="confetti-canvas" id="confettiCanvas"></div>
+      <p class="eyebrow" id="tanggalInfo"></p>
+      <h1 class="hero-title">Selamat Ulang Tahun,<br><span id="namaHero">Sayangkuu Cantikkuuu</span> 🎉</h1>
+      <p class="hero-quote" id="typedQuote"></p>
+      <div class="scroll-hint">↓ scroll buat baca surat dariku ↓</div>
+    </section>
+
+    <!-- SURAT / UCAPAN -->
+    <section class="letter-section">
+      <div class="letter-card">
+        <div class="letter-stamp">💌</div>
+        <div id="letterText"></div>
+      </div>
+    </section>
+
+    <!-- GALERI FOTO -->
+    <section class="gallery-section">
+      <h2 class="section-title">Beberapa Kenangan Kamuu 📸</h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- PENUTUP -->
+    <section class="closing-section">
+      <p class="closing-text" id="closingText"></p>
+      <button id="surpriseBtn" class="btn-secondary">Tekan untuk kejutan kecil 🎁</button>
+      <div id="surpriseBox" class="surprise-box hidden">
+        <p>💖 I love you, sekarang dan selamanya 💖</p>
+      </div>
+      <p class="footer-note">dibuat dengan sayang, khusus buat kamuu.</p>
+    </section>
+
+    <!-- TIMELINE UMUR -->
+<section class="timeline-section">
+  <h2 class="section-title">Sudah Sejauh Ini Kamu 🌙</h2>
+  <p class="timeline-sub">Sejak kamu lahir sampai detik ini...</p>
+
+  <div class="timeline-grid" id="timelineGrid">
+    <div class="time-box"><span class="time-num" id="tYears">0</span><span class="time-label">Tahun</span></div>
+    <div class="time-box"><span class="time-num" id="tMonths">0</span><span class="time-label">Bulan</span></div>
+    <div class="time-box"><span class="time-num" id="tDays">0</span><span class="time-label">Hari</span></div>
+    <div class="time-box"><span class="time-num" id="tHours">0</span><span class="time-label">Jam</span></div>
+    <div class="time-box"><span class="time-num" id="tMinutes">0</span><span class="time-label">Menit</span></div>
+    <div class="time-box"><span class="time-num" id="tSeconds">0</span><span class="time-label">Detik</span></div>
+  </div>
+
+  <!-- Animasi bulan -->
+  <div class="moon-wrap">
+    <div class="moon"></div>
+    <div class="moon-glow"></div>
+    <div class="stars">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <audio id="bgMusic" loop></audio>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
